@@ -11,7 +11,6 @@ import {
   ChevronRight,
   CircleHelp,
   ClipboardCheck,
-  Compass,
   Flag,
   Globe,
   LayoutDashboard,
@@ -67,7 +66,7 @@ function SiteHeader() {
         <nav className="hidden items-center gap-5 xl:flex" aria-label="Main navigation">
           {navigation.map((item) => <a key={item.label} href={item.href} className="text-[11px] font-medium text-brand-paper/70 transition-colors hover:text-brand-paper">{item.label}</a>)}
         </nav>
-        <div className="hidden items-center gap-2 lg:flex">
+        <div className="hidden items-center gap-2 xl:flex">
           <a href="#student-experience" aria-label="Student Portal — preview only" className="px-2 py-2 text-[10px] font-medium text-brand-paper/65 transition-colors hover:text-brand-paper">Student Portal</a>
           <a href="#admin-experience" aria-label="Admin Login — preview only" className="px-2 py-2 text-[10px] font-medium text-brand-paper/65 transition-colors hover:text-brand-paper">Admin Login</a>
           <Button asChild size="sm" className="h-9 rounded-md px-4 text-[10px] font-semibold">
@@ -78,7 +77,7 @@ function SiteHeader() {
           type="button"
           variant="ghost"
           size="icon"
-          className="h-10 w-10 text-brand-paper hover:bg-brand-paper/10 hover:text-brand-paper lg:hidden"
+          className="h-10 w-10 text-brand-paper hover:bg-brand-paper/10 hover:text-brand-paper xl:hidden"
           aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
           aria-expanded={menuOpen}
           onClick={() => setMenuOpen((open) => !open)}
@@ -109,7 +108,7 @@ function HeroSection() {
     <section id="top" className="relative isolate overflow-hidden bg-brand-navy text-brand-paper">
       <div aria-hidden="true" className="vf-hero-grid pointer-events-none absolute inset-0 -z-10 opacity-70" />
       <div aria-hidden="true" className="vf-hero-glow pointer-events-none absolute -right-36 top-12 -z-10 h-[520px] w-[760px] opacity-80" />
-      <div className="vf-container grid min-h-[calc(100svh-68px)] items-center gap-10 py-14 sm:py-16 lg:grid-cols-[0.82fr_1.18fr] lg:gap-8 lg:py-16">
+      <div className="vf-container grid min-h-[min(760px,calc(100svh-68px))] items-center gap-10 py-14 sm:py-16 lg:grid-cols-[0.82fr_1.18fr] lg:gap-8 lg:py-16">
         <div className="vf-hero-enter relative z-10 max-w-[550px]">
           <p className="inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-brand-cyan"><span className="h-px w-7 bg-brand-cyan" /> University athletics, reimagined.</p>
           <h1 className="mt-6 font-display text-[2.85rem] font-semibold leading-[1.08] text-brand-paper sm:text-6xl xl:text-[4.35rem]">
@@ -258,7 +257,7 @@ function FeatureSection() {
                 <div className="flex items-start gap-3 border-b border-brand-line pb-4"><span className="grid h-10 w-10 shrink-0 place-items-center rounded-md bg-brand-navy text-brand-lime"><GroupIcon className="h-4 w-4" /></span><div><h3 className="font-display text-sm font-semibold text-brand-ink">{group.title}</h3><p className="mt-1 text-[9px] leading-4 text-brand-muted">{group.detail}</p></div></div>
                 <ul className="mt-2 divide-y divide-brand-line/70">
                   {group.features.map((feature, index) => {
-                    const FeatureIcon = group.icons[index];
+                    const FeatureIcon = group.icons[index] ?? Activity;
                     return <li key={feature.number} className="flex items-start gap-3 py-3"><span className="mt-0.5 w-5 shrink-0 text-[8px] font-semibold text-brand-muted">{feature.number}</span><span className="grid h-7 w-7 shrink-0 place-items-center rounded-md bg-brand-mist text-brand-ink"><FeatureIcon className="h-3.5 w-3.5" /></span><div><h4 className="text-[10px] font-semibold text-brand-ink">{feature.title}</h4><p className="mt-1 text-[9px] leading-4 text-brand-muted">{feature.description}</p></div></li>;
                   })}
                 </ul>
@@ -361,7 +360,7 @@ function ResultsSection() {
             <div className="divide-y divide-brand-paper/10">
               {demoResults.map((result) => (
                 <div key={result.event} className="grid grid-cols-[1fr_auto] items-center gap-4 px-5 py-4 sm:grid-cols-[1fr_auto_auto]">
-                  <div className="min-w-0"><p className="text-[8px] font-semibold uppercase tracking-[0.1em] text-brand-paper/45">{result.sport} · {result.event}</p><div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[10px]"><span className={result.home === result.winner ? "font-semibold text-brand-paper" : "text-brand-paper/60"}>{result.home}</span><span className="font-display font-semibold text-brand-lime">{result.homeScore} – {result.awayScore}</span><span className={result.away === result.winner ? "font-semibold text-brand-paper" : "text-brand-paper/60"}>{result.away}</span></div></div>
+                  <div className="min-w-0"><p className="text-[8px] font-semibold uppercase tracking-[0.1em] text-brand-paper/45">{result.sport} · {result.event}</p><div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[10px]"><span className="font-semibold text-brand-paper">{result.home}</span><span className="font-display font-semibold text-brand-lime">{result.homeScore} – {result.awayScore}</span><span className="text-brand-paper/60">{result.away}</span></div></div>
                   <span className="hidden rounded-full bg-brand-paper/10 px-2.5 py-1 text-[8px] font-medium text-brand-paper/65 sm:inline-flex">Final</span>
                   <span className="inline-flex items-center gap-1.5 text-[8px] font-semibold text-brand-lime"><Trophy className="h-3 w-3" />{result.winner}</span>
                 </div>
@@ -394,7 +393,7 @@ function BenefitsSection() {
         </div>
         <div className="mt-10 grid gap-0 border-y border-brand-line md:grid-cols-3">
           {audienceBenefits.map((group, index) => {
-            const Icon = icons[index];
+            const Icon = icons[index] ?? LayoutDashboard;
             return <article key={group.label} className={`py-6 md:px-6 md:py-8 ${index > 0 ? "border-t border-brand-line md:border-l md:border-t-0" : "md:pl-0"}`}><div className="flex items-center justify-between"><span className="text-[9px] font-semibold uppercase tracking-[0.13em] text-brand-muted">{group.label}</span><span className={`grid h-9 w-9 place-items-center rounded-md ${index === 0 ? "bg-brand-navy text-brand-lime" : index === 1 ? "bg-brand-cyan/30 text-brand-ink" : "bg-brand-lime/45 text-brand-ink"}`}><Icon className="h-4 w-4" /></span></div><h3 className="mt-5 max-w-sm font-display text-lg font-semibold leading-snug text-brand-ink">{group.title}</h3><p className="mt-3 min-h-[72px] max-w-sm text-[11px] leading-5 text-brand-muted">{group.description}</p><ul className="mt-4 space-y-2 border-t border-brand-line pt-4">{group.items.map((item) => <li key={item} className="flex items-center gap-2 text-[10px] font-medium text-brand-ink"><Check className="h-3.5 w-3.5 text-brand-cyan" />{item}</li>)}</ul></article>;
           })}
         </div>
@@ -446,6 +445,8 @@ function SiteFooter() {
 
 export function VarsityFlowPage() {
   useEffect(() => {
+    if (!("IntersectionObserver" in window)) return;
+    document.documentElement.classList.add("has-reveal");
     const elements = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"));
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
@@ -456,7 +457,10 @@ export function VarsityFlowPage() {
       });
     }, { threshold: 0.08, rootMargin: "0px 0px -24px 0px" });
     elements.forEach((element) => observer.observe(element));
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      document.documentElement.classList.remove("has-reveal");
+    };
   }, []);
 
   return (
