@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## VarsityFlow application
+- Keep the university sports showcase as a single public route with modular presentational sections and typed sample-data helpers; static, explicitly labeled demos keep the product preview useful without implying live services.
